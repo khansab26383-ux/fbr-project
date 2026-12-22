@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expert Consulting & Accounts — Client & Follow-Up Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+          EXPERT CONSULTING AND ACCOUNTS
+        </h1>
+        <p class="text-xs text-slate-500">
+          Offline Client Files, Pending Follow-Ups &amp; Fee Balance Tracker
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportBackup()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50">
+          Backup JSON
+        </button>
+        <label class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer">
+          Restore JSON
+          <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Total Clients</div>
+        <div id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Pending / In Process</div>
+        <div id="kpiPending" class="text-2xl font-bold text-amber-700 mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Completed</div>
+        <div id="kpiCompleted" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Pending Fee Balance</div>
+        <div id="kpiBalance" class="text-2xl font-bold text-slate-900 mt-1">PKR 0</div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <section class="lg:col-span-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3 h-fit">
+        <h2 id="formTitle" class="text-base font-bold text-slate-900">Add Client File</h2>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Client / Business Name *</label>
+          <input id="fName" type="text" placeholder="e.g. Tariq Mahmood / Al-Noor Traders" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">CNIC / NTN</label>
+            <input id="fCnic" type="text" placeholder="31202-xxxxxxx-x or NTN" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Client WhatsApp / Phone</label>
+            <input id="fPhone" type="text" placeholder="03xx-xxxxxxx" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Service</label>
+          <select id="fService" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option>Filer</option>
+            <option>Income Tax Return Filing</option>
+            <option>NTN Registration</option>
+            <option>Sales Tax / GST Registration &amp; Returns</option>
+            <option>PRA, SRB, KPRA &amp; BRA Registration</option>
+            <option>FBR Notices &amp; Tax Appeals</option>
+            <option>Tax Planning &amp; Consultancy</option>
+            <option>Withholding Tax Compliance</option>
+            <option>Company Registration (SECP) PVT LTD</option>
+            <option>Sole Proprietorship &amp; Partnership Registration</option>
+            <option>AOP Registration</option>
+            <option>NGO Registration</option>
+            <option>Business Registration &amp; Consultancy</option>
+            <option>Import &amp; Export Registration</option>
+            <option>PSW &amp; WeBOC Registration</option>
+            <option>Chamber of Commerce Membership</option>
+            <option>Trademark &amp; Logo Registration</option>
+            <option>Bookkeeping &amp; Accounts Management</option>
+            <option>Tax Audit &amp; Compliance</option>
+            <option>Tax Refund Applications</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Status</label>
+          <select id="fStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="Docs Pending">Docs Pending</option>
+            <option value="In Process">In Process</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Total Fee (PKR)</label>
+            <input id="fFee" type="number" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Paid (PKR)</label>
+            <input id="fPaid" type="number" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Pending Docs / Next Follow-Up Note</label>
+          <textarea id="fNote" rows="2" placeholder="e.g. Bank statement pending, call tomorrow morning..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button onclick="saveClient()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-lg transition">
+            Save Client
+          </button>
+          <button onclick="clearForm()" class="px-3 py-2.5 text-xs font-semibold border border-slate-300 rounded-lg hover:bg-slate-50">
+            Clear
+          </button>
+        </div>
+      </section>
+
+      <section class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <input id="searchBox" type="text" oninput="renderList()" placeholder="Search client name, CNIC/NTN, or service..." class="flex-1 px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" />
+          <select id="filterStatus" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="All">All Statuses</option>
+            <option value="Docs Pending">Docs Pending</option>
+            <option value="In Process">In Process</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div id="clientsList" class="space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "eca_client_tracker_v1";
+    const OFFICE_WHATSAPP = "923067450876";
+    let clients = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let editingId = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+      renderKpis();
+      renderList();
+    }
+
+    function saveClient() {
+      const name = document.getElementById("fName").value.trim();
+      if (!name) {
+        alert("Please enter client or business name.");
+        return;
+      }
+      const fee = Math.max(0, Number(document.getElementById("fFee").value) || 0);
+      const paid = Math.max(0, Number(document.getElementById("fPaid").value) || 0);
+
+      const record = {
+        id: editingId || Date.now(),
+        name,
+        cnic: document.getElementById("fCnic").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        service: document.getElementById("fService").value,
+        status: document.getElementById("fStatus").value,
+        fee,
+        paid,
+        note: document.getElementById("fNote").value.trim(),
+        updatedAt: new Date().toLocaleDateString("en-PK", { dateStyle: "medium" })
+      };
+
+      if (editingId) {
+        clients = clients.map(c => c.id === editingId ? record : c);
+      } else {
+        clients.unshift(record);
+      }
+
+      persist();
+      clearForm();
+    }
+
+    function editClient(id) {
+      const c = clients.find(item => item.id === id);
+      if (!c) return;
+      editingId = c.id;
+      document.getElementById("formTitle").textContent = "Update Client File";
+      document.getElementById("fName").value = c.name;
+      document.getElementById("fCnic").value = c.cnic || "";
+      document.getElementById("fPhone").value = c.phone || "";
+      document.getElementById("fService").value = c.service;
+      document.getElementById("fStatus").value = c.status;
+      document.getElementById("fFee").value = c.fee || 0;
+      document.getElementById("fPaid").value = c.paid || 0;
+      document.getElementById("fNote").value = c.note || "";
+      document.querySelector("section").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function deleteClient(id) {
+      if (!confirm("Delete this client file?")) return;
+      clients = clients.filter(c => c.id !== id);
+      if (editingId === id) clearForm();
+      persist();
+    }
+
+    function clearForm() {
+      editingId = null;
+      document.getElementById("formTitle").textContent = "Add Client File";
+      ["fName", "fCnic", "fPhone", "fNote"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fService").selectedIndex = 0;
+      document.getElementById("fStatus").selectedIndex = 0;
+      document.getElementById("fFee").value = 0;
+      document.getElementById("fPaid").value = 0;
+    }
+
+    function remindClient(id) {
+      const c = clients.find(item => item.id === id);
+      if (!c) return;
+      const balance = Math.max(0, (c.fee || 0) - (c.paid || 0));
+      const cleanPhone = (c.phone || "").replace(/[^0-9]/g, "");
+      const targetPhone = cleanPhone.startsWith("03") ? "92" + cleanPhone.slice(1) : (cleanPhone || OFFICE_WHATSAPP);
+
+      const text = [
+        `Assalam-o-Alaikum *${c.name}*,`,
+        `Update from *Expert Consulting and Accounts*:`,
+        `• *Service:* ${c.service}`,
+        `• *Current Status:* ${c.status}`,
+        ...(balance > 0 ? [`• *Pending Fee Balance:* PKR ${balance.toLocaleString()}`] : []),
+        ...(c.note ? [`• *Action / Pending Item:* ${c.note}`] : []),
+        `Kindly share the pending details when convenient.`
+      ].join("\n");
+
+      window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function renderKpis() {
+      const total = clients.length;
+      const pending = clients.filter(c => c.status === "Docs Pending" || c.status === "In Process").length;
+      const completed = clients.filter(c => c.status === "Completed").length;
+      const balance = clients.reduce((sum, c) => sum + Math.max(0, (c.fee || 0) - (c.paid || 0)), 0);
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiCompleted").textContent = completed;
+      document.getElementById("kpiBalance").textContent = `PKR ${balance.toLocaleString()}`;
+    }
+
+    function badgeClass(status) {
+      if (status === "Completed") return "bg-emerald-100 text-emerald-800";
+      if (status === "Submitted") return "bg-blue-100 text-blue-800";
+      if (status === "In Process") return "bg-amber-100 text-amber-800";
+      return "bg-rose-100 text-rose-800";
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchBox").value.toLowerCase().trim();
+      const st = document.getElementById("filterStatus").value;
+      const list = clients.filter(c => {
+        const okStatus = st === "All" || c.status === st;
+        const okQuery = !q || [c.name, c.cnic, c.service, c.note].some(v => (v || "").toLowerCase().includes(q));
+        return okStatus && okQuery;
+      });
+
+      const container = document.getElementById("clientsList");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 border border-dashed border-slate-200 rounded-xl">No client files match your filter. Add a client on the left to start.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        const balance = Math.max(0, (c.fee || 0) - (c.paid || 0));
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(c.name)}</h3>
+                <p class="text-xs text-slate-600">${escapeHtml(c.service)}${c.cnic ? ` • ${escapeHtml(c.cnic)}` : ""}${c.phone ? ` • ${escapeHtml(c.phone)}` : ""}</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeClass(c.status)}">${escapeHtml(c.status)}</span>
+            </div>
+
+            ${c.note ? `<p class="text-xs text-slate-700 bg-white p-2 rounded border border-slate-200"><strong>Note:</strong> ${escapeHtml(c.note)}</p>` : ""}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <div class="text-slate-700">
+                Fee: <strong>PKR ${(c.fee || 0).toLocaleString()}</strong> | Paid: <strong>PKR ${(c.paid || 0).toLocaleString()}</strong> | Due: <strong class="${balance > 0 ? "text-rose-700" : "text-emerald-700"}">PKR ${balance.toLocaleString()}</strong>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="remindClient(${Number(c.id)})" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">WhatsApp</button>
+                <button onclick="editClient(${Number(c.id)})" class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold">Edit</button>
+                <button onclick="deleteClient(${Number(c.id)})" class="px-2.5 py-1 rounded-md bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(clients, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `expert-consulting-clients-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            clients = parsed;
+            persist();
+            alert("Backup restored successfully.");
+          } else {
+            alert("Invalid backup format.");
+          }
+        } catch {
+          alert("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    persist();
+  </script>
+</body>
+</html>

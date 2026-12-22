@@ -1,0 +1,21 @@
+[Unit]
+Description=Expert Consulting and Accounts API
+After=network.target
+
+[Service]
+Type=simple
+User=eca
+Group=eca
+WorkingDirectory=/opt/eca/backend
+EnvironmentFile=/etc/eca/eca.env
+ExecStart=/opt/eca/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 4173 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/eca
+
+[Install]
+WantedBy=multi-user.target

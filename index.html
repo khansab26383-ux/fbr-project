@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="eca-api-base" content="">
+  <title>Expert Consulting & Accounts — Unified FBR &amp; Client Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy: #131022;
+      --gold: #d4af37;
+      --gold2: #f59e0b;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --canvas: #07060d;
+      --card: #131022;
+      --border: rgba(168, 85, 247, 0.28);
+      --eca-navy: #131022;
+      --eca-surface: #07060d;
+      --eca-gold: #d4af37;
+      --eca-emerald: #059669;
+    }
+    body {
+      color: #f8fafc;
+      background: radial-gradient(circle at 88% 0%, rgba(124, 58, 237, 0.18), transparent 36%), radial-gradient(circle at 8% 100%, rgba(212, 175, 55, 0.06), transparent 32%), linear-gradient(145deg, #07060d 0%, #120d24 100%);
+    }
+    header.eca-header {
+      backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, #131022 0%, #1a1530 100%);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .eca-card {
+      background: #131022;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 1rem;
+      box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.72), inset 0 1px rgba(212, 175, 55, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .eca-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.8), inset 0 1px rgba(212, 175, 55, 0.16);
+      border-color: rgba(192, 132, 252, 0.55);
+    }
+    .eca-btn-wa {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .eca-btn-wa:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .eca-btn-save {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .eca-btn-save:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .eca-btn-gold {
+      background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 18px -10px rgba(202, 138, 4, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .eca-btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .eca-pill-active {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #ffffff;
+      border-color: #a78bfa;
+      box-shadow: 0 6px 18px -8px rgba(124, 58, 237, 0.65);
+    }
+    .top-accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold) 0%, #7c3aed 62%, var(--emerald) 100%);
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 2px 8px 0 rgba(15,23,42,0.06);
+    }
+    .monogram-badge {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 58%, var(--gold2) 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.25rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 2px 8px 0 rgba(15,23,42,0.10);
+      padding: 0.25rem 0.9rem;
+      letter-spacing: 0.05em;
+      margin-right: 0;
+      border: 2px solid var(--gold);
+    }
+    .brand-mark-group { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+    .brand-copy { min-width: 0; }
+    .brand-emblems { display: flex; align-items: center; gap: 0.45rem; }
+    .fbr-emblem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.65rem;
+      color: #fef3c7;
+      background: linear-gradient(145deg, #211735, #171225);
+      border: 1px solid rgba(212,175,55,0.72);
+      border-radius: 0.8rem;
+      box-shadow: inset 0 1px rgba(255,255,255,0.08), 0 4px 14px rgba(0,0,0,0.25);
+    }
+    .fbr-emblem-badge svg { width: 1.8rem; height: 1.8rem; color: #f4c95d; flex: none; }
+    .fbr-emblem-badge strong { font-size: 0.78rem; letter-spacing: 0.08em; }
+    .fbr-local-logo { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+    .principal-name { color: #f4c95d; font-weight: 700; }
+    .glass-segmented {
+      background: rgba(13,10,24,0.74);
+      border: 1px solid rgba(168,85,247,0.34);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22), inset 0 1px rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px);
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+    .seg-btn {
+      border-radius: 1.2rem;
+      font-weight: 600;
+      transition: all .18s cubic-bezier(.4,0,.2,1);
+      box-shadow: none;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      padding: 0.5rem 1.2rem;
+      margin: 0 0.1rem;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124,58,237,0.35);
+      border: 1px solid #a78bfa;
+      outline: 1px solid rgba(192,132,252,0.38);
+      outline-offset: 0px;
+    }
+    .seg-btn:not(.active):hover {
+      background: rgba(124,58,237,0.18);
+      color: #f8fafc;
+      box-shadow: 0 2px 10px rgba(124,58,237,0.16);
+    }
+    .seg-btn:not(.active) { color: #e2e8f0; }
+    .cnic-photo-box { min-width: 0; border: 1px solid var(--border); border-radius: 0.9rem; background: #0d0a18; padding: 0.75rem; }
+    .cnic-file-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-width: 0;
+      min-height: 2.25rem;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.65rem;
+      overflow: hidden;
+      border: 1px solid rgba(168,85,247,0.38);
+      border-radius: 0.65rem;
+      background: #171328;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .cnic-file-picker:hover { border-color: #a78bfa; background: #211b36; }
+    .cnic-file-picker:focus-within { outline: 2px solid #a78bfa; outline-offset: 2px; }
+    .cnic-file-input {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 0 !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0 !important;
+    }
+    .cnic-photo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+    .cnic-photo-status { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+    .cnic-photo-remove { flex: 0 0 auto; }
+    .cnic-photo-preview { width: 5rem; height: 5rem; object-fit: cover; border-radius: 0.6rem; border: 1px solid var(--border); }
+    .cnic-tracker-thumb { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 0.6rem; border: 1px solid var(--border); }
+    #floatingWhatsAppBtn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      border: 1px solid rgba(212,175,55,0.8);
+      border-radius: 999px;
+      padding: 0.85rem 1.15rem;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -8px rgba(5,150,105,0.55);
+      transition: transform .16s ease, filter .16s ease;
+    }
+    #floatingWhatsAppBtn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    #floatingWhatsAppBtn:active { transform: translateY(0); }
+    #floatingWhatsAppBtn { transition: transform .16s ease, filter .16s ease; }
+    .intake-main { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+    .intake-sidebar-card { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+    .pill-btn {
+      border-radius: 999px;
+      font-weight: 500;
+      transition: all .16s cubic-bezier(.4,0,.2,1);
+      border: 1.5px solid rgba(168,85,247,0.32);
+      background: #1a1530;
+      color: #e2e8f0;
+      padding: 0.45rem 1.2rem;
+      margin: 0 0.1rem 0.2rem 0;
+      box-shadow: none;
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #fff;
+      border: 1.5px solid #a78bfa;
+      box-shadow: 0 6px 16px rgba(124,58,237,0.32);
+    }
+    .pill-btn:not(.active):hover {
+      background: #28203f;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    }
+    .service-card {
+      border-radius: 1.5rem !important;
+      border: 1.5px solid var(--border);
+      background: #131022;
+      transition: box-shadow .18s, border-color .18s;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.32), inset 0 1px rgba(212,175,55,0.07);
+      cursor: pointer;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      border-color: rgba(192,132,252,0.6);
+    }
+    .service-card.selected {
+      border-left: 5px solid #8b5cf6;
+      border-top: 3px solid var(--gold2);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(168,85,247,0.16);
+    }
+    .select-pill {
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95em;
+      padding: 0.35rem 1.1rem;
+      border: 1.5px solid #a78bfa;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #fff;
+      box-shadow: 0 2px 8px 0 rgba(5,150,105,0.10);
+      transition: all .16s cubic-bezier(.4,0,.2,1);
+    }
+    .select-pill.selected {
+      background: linear-gradient(135deg, #5b21b6, #7c3aed);
+      color: #fff;
+      border: 1.5px solid var(--gold2);
+    }
+    .select-pill:not(.selected):hover {
+      filter: brightness(1.08);
+      box-shadow: 0 4px 16px 0 rgba(5,150,105,0.13);
+    }
+    .action-btn {
+      border-radius: 1.2rem;
+      font-weight: 700;
+      font-size: 1em;
+      padding: 0.7rem 1.5rem;
+      margin-bottom: 0.2rem;
+      background: linear-gradient(90deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      box-shadow: 0 2px 12px 0 rgba(5,150,105,0.10);
+      border: none;
+      transition: all .16s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+    }
+    .action-btn.gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      color: #fff;
+      box-shadow: 0 2px 12px 0 rgba(245,158,11,0.10);
+    }
+    .action-btn:active {
+      filter: brightness(0.97);
+      box-shadow: 0 1px 4px 0 rgba(5,150,105,0.13);
+    }
+    .action-btn.gold:active {
+      filter: brightness(0.97);
+      box-shadow: 0 1px 4px 0 rgba(245,158,11,0.13);
+    }
+    .action-btn.eca-btn-wa {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.55);
+    }
+    .action-btn.eca-btn-save {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.5);
+    }
+    .action-btn.eca-btn-gold {
+      background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 18px -10px rgba(202, 138, 4, 0.5);
+    }
+    .pill-btn.active.eca-pill-active {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #ffffff;
+      border-color: #a78bfa;
+      box-shadow: 0 6px 18px -8px rgba(124, 58, 237, 0.65);
+    }
+    input, textarea, select {
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+      border-radius: 0.9rem !important;
+      border: 1.5px solid rgba(168,85,247,0.32);
+      background: #0d0a18;
+      font-size: 1em;
+      min-height: 2.5rem;
+      color: #f8fafc;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #a78bfa !important;
+      box-shadow: 0 0 0 3px rgba(124,58,237,.22), 0 0 16px rgba(212,175,55,.08);
+      background: #120d24;
+    }
+    input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      min-height: 1rem;
+      padding: 0;
+      border-radius: 0.25rem !important;
+      accent-color: #8b5cf6;
+    }
+    input::placeholder, textarea::placeholder { color: #94a3b8; opacity: 1; }
+    select option { background: #0d0a18; color: #f8fafc; }
+    label {
+      font-weight: 600;
+      color: #cbd5e1;
+      font-size: 0.97em;
+      margin-bottom: 0.2em;
+    }
+    #servicesGrid > div { min-height: 174px; }
+    #dbStatusBadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92em;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald);
+      background: #e0f2f1;
+      color: var(--emerald-dark);
+      padding: 0.3em 1.1em;
+      box-shadow: 0 2px 8px 0 rgba(5,150,105,0.10);
+    }
+    #dbStatusBadge.connected {
+      background: #09241e;
+      color: #6ee7b7;
+      border-color: var(--emerald);
+    }
+    #dbStatusBadge.offline {
+      background: #2a1c0b;
+      color: #fcd34d;
+      border-color: #f59e0b;
+    }
+    #dbStatusBadge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    [class~="bg-white"] { background-color: #131022 !important; }
+    [class~="bg-slate-50"], [class~="bg-slate-50/50"] { background-color: #171328 !important; }
+    [class~="bg-slate-100"] { background-color: #211b36 !important; }
+    [class~="bg-slate-900"] { background-color: #1a1530 !important; }
+    [class~="bg-amber-50"], [class~="bg-amber-50/60"] { background-color: #2a1c0b !important; }
+    [class~="bg-amber-100"] { background-color: #38270c !important; }
+    [class~="bg-emerald-50/60"], [class~="bg-emerald-50"] { background-color: #09241e !important; }
+    [class~="bg-emerald-100"] { background-color: #0c3027 !important; }
+    [class~="bg-blue-100"] { background-color: #10233c !important; }
+    [class~="bg-rose-100"] { background-color: #35171f !important; }
+    [class~="hover:bg-slate-50"]:hover, [class~="hover:bg-slate-100"]:hover, [class~="hover:bg-white"]:hover { background-color: #28203f !important; }
+    [class~="hover:bg-rose-50"]:hover { background-color: #35171f !important; }
+    [class~="text-slate-900"] { color: #f8fafc !important; }
+    [class~="text-slate-800"] { color: #e2e8f0 !important; }
+    [class~="text-slate-700"] { color: #cbd5e1 !important; }
+    [class~="text-slate-600"] { color: #b7c1d1 !important; }
+    [class~="text-slate-500"] { color: #9da9bd !important; }
+    [class~="text-slate-400"] { color: #94a3b8 !important; }
+    [class~="text-emerald-700"] { color: #34d399 !important; }
+    [class~="text-emerald-800"] { color: #6ee7b7 !important; }
+    [class~="text-amber-700"], [class~="text-amber-800"] { color: #fbbf24 !important; }
+    [class~="text-blue-800"] { color: #93c5fd !important; }
+    [class~="text-rose-700"] { color: #fda4af !important; }
+    [class~="border-slate-100"], [class~="border-slate-200"], [class~="border-slate-300"] { border-color: rgba(168,85,247,0.28) !important; }
+    [class~="border-amber-200"] { border-color: rgba(245,158,11,0.4) !important; }
+    [class~="border-emerald-200"] { border-color: rgba(5,150,105,0.42) !important; }
+    [class~="border-rose-200"] { border-color: rgba(244,63,94,0.4) !important; }
+    #adminFeePanel { background-color: #0d0a18 !important; border-color: rgba(168,85,247,0.3) !important; }
+    #printSheet { background: #131022; border-color: rgba(168,85,247,0.3); color: #f8fafc; }
+    #nonFilerShowcase { margin-top: 2.25rem; }
+    .showcase-heading { color: #f8fafc; }
+    .showcase-kicker { color: #f4c95d; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .showcase-lead { color: #cbd5e1; max-width: 46rem; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .impact-card {
+      min-width: 0;
+      padding: 1.15rem;
+      border: 1px solid rgba(168,85,247,0.32);
+      border-top: 2px solid rgba(212,175,55,0.78);
+      border-radius: 1rem;
+      background: linear-gradient(155deg, #1a1530 0%, #131022 75%);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    }
+    .impact-card h3 { margin-top: 0.8rem; color: #f8fafc; font-size: 0.96rem; font-weight: 750; }
+    .impact-card p { margin-top: 0.45rem; color: #cbd5e1; font-size: 0.82rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .impact-icon { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; color: #d8b4fe; background: rgba(124,58,237,0.18); border: 1px solid rgba(168,85,247,0.28); border-radius: 0.75rem; }
+    .impact-icon svg { width: 1.25rem; height: 1.25rem; }
+    .showcase-quick-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 2.75rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(216,180,254,0.55);
+      border-radius: 0.8rem;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 8px 18px rgba(91,33,182,0.3);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .showcase-quick-action:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .compliance-strip {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(212,175,55,0.72);
+      border-radius: 1rem;
+      background: linear-gradient(120deg, rgba(212,175,55,0.09), rgba(124,58,237,0.12) 48%, #131022 100%);
+      box-shadow: inset 0 1px rgba(255,255,255,0.05), 0 12px 28px rgba(0,0,0,0.25);
+    }
+    .compliance-meta { color: #f4c95d; font-size: 0.85rem; font-weight: 750; }
+    .compliance-disclosure { max-width: 60rem; color: #cbd5e1; font-size: 0.82rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .compliance-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.65rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(212,175,55,0.7);
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 750;
+      box-shadow: 0 8px 18px rgba(5,150,105,0.25);
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .compliance-wa:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .eca-footer { margin-top: 2rem; border-top: 1px solid rgba(212,175,55,0.35); color: #e2e8f0; }
+    .eca-footer p { color: #cbd5e1; }
+    @media (max-width: 900px) { .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .impact-grid { grid-template-columns: minmax(0, 1fr); }
+      .compliance-strip { padding: 1rem; }
+      .showcase-quick-action, .compliance-wa { width: 100%; }
+    }
+    @media (max-width: 1100px) {
+      .intake-main { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
+      .intake-sidebar-card { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 640px) { #servicesGrid > div { min-height: auto; } }
+    @media print {
+      @page { margin: 12mm; }
+      body * { visibility: hidden !important; }
+      #printSheet, #printSheet * { visibility: visible !important; }
+      .no-print { display: none !important; }
+      #nonFilerShowcase, .eca-footer { display: none !important; }
+      #floatingWhatsAppBtn { display: none !important; }
+      html, body { min-height: 0 !important; overflow: visible !important; background: #ffffff !important; }
+      body { color: #111827 !important; }
+      #printSheet { display: block !important; position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; margin: 0 !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; border: none !important; }
+      #printSheet, #printSheet * { color: #111827 !important; box-shadow: none !important; }
+      #printSheet [class*="bg-"] { background: #f3f4f6 !important; }
+      #printSheet table, #printSheet th, #printSheet td, #printSheet [class*="border-"] { border-color: #9ca3af !important; }
+      #printSheet tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--canvas)] text-slate-900 min-h-screen font-sans">
+  <header class="eca-header no-print">
+    <div class="top-accent-bar"></div>
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="brand-mark-group">
+          <span class="monogram-badge">ECA</span>
+          <div class="brand-emblems" aria-label="Federal Board of Revenue">
+            <div class="fbr-emblem-badge">
+              <svg viewBox="0 0 48 48" fill="none" role="img" aria-label="FBR crest">
+                <path d="M24 3 40 9v12c0 11-6.8 18.5-16 24C14.8 39.5 8 32 8 21V9l16-6Z" stroke="currentColor" stroke-width="2.3"/>
+                <path d="M15 17h18M17 22h14M19 27h10M21 32h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M24 10v4m-3-2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <strong>FBR</strong>
+              <img class="fbr-local-logo" src="fbr-logo.png" alt="" onerror="this.onerror=null;this.src='fbr-logo.svg';this.onerror=function(){this.hidden=true}">
+            </div>
+          </div>
+        </div>
+        <div class="brand-copy">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">EXPERT CONSULTING AND ACCOUNTS</h1>
+          <p class="text-xs text-slate-200">Principal Consultant: <span class="principal-name">Ch Tariq</span> <span aria-hidden="true">·</span> Tax Consultant &amp; Corporate Services</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="dbStatusBadge" class="connected">Checking database</span>
+        <div class="glass-segmented flex items-center">
+          <button id="tabIntakeBtn" onclick="switchTab('intake')" class="seg-btn active">Services &amp; Quote</button>
+          <button id="tabTrackerBtn" onclick="switchTab('tracker')" class="seg-btn">Client Tracker (<span id="trackerCountBadge">0</span>)</button>
+        </div>
+        <div id="modeSwitchWrap" class="glass-segmented flex items-center">
+          <button id="btnClientMode" onclick="setMode('client')" class="seg-btn active">Client View</button>
+          <button id="btnAdminMode" onclick="setMode('admin')" class="seg-btn">Consultant Mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="intake-main max-w-6xl mx-auto px-4 py-6">
+    <div id="intakeView" class="grid grid-cols-1 lg:grid-cols-3 gap-6 no-print">
+      <section class="lg:col-span-2 space-y-4">
+        <div class="eca-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <input id="searchInput" type="text" placeholder="Search service (e.g. Filer, NTN, SECP, PSW, Trademark, Sales Tax, Audit)..." class="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <span id="selectedBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap text-center">1 Selected</span>
+          </div>
+          <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="eca-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Selected Services Document Checklist</h2>
+              <p class="text-xs text-slate-500">Tick documents once received from the client; unchecked items stay Pending.</p>
+            </div>
+            <span id="missingCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">0 Missing</span>
+          </div>
+          <div id="selectedDocsChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-1 space-y-4">
+        <div class="intake-sidebar-card eca-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm sticky top-20 space-y-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Focused Service</span>
+            <h2 id="detailTitle" class="text-base font-bold text-slate-900 mt-0.5">Select a Service</h2>
+            <p id="detailDesc" class="text-xs text-slate-600 mt-1"></p>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Client Details</h3>
+            <input id="clientName" type="text" placeholder="Client / Business Name" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+            <input id="clientPhone" type="text" placeholder="WhatsApp Number (03xx-xxxxxxx)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+            <input id="clientCnic" type="text" placeholder="CNIC / NTN (Optional)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="cnic-photo-box">
+                <label for="cnicFrontUpload" class="block text-xs font-semibold text-slate-700">CNIC Front Photo</label>
+                <label for="cnicFrontUpload" class="cnic-file-picker"><span>Choose front image</span><input id="cnicFrontUpload" type="file" accept="image/*" onchange="handleCnicPhotoUpload(event, 'front')" class="cnic-file-input"></label>
+                <div class="cnic-photo-controls mt-2">
+                  <img id="cnicFrontPreview" class="cnic-photo-preview hidden" alt="CNIC front preview">
+                  <span id="cnicFrontStatus" class="cnic-photo-status text-xs font-semibold text-amber-700">CNIC Front: Pending</span>
+                  <button id="cnicFrontRemove" type="button" onclick="removeCnicPhoto('front')" class="cnic-photo-remove hidden text-xs font-semibold text-rose-700 hover:text-rose-900">Remove</button>
+                </div>
+              </div>
+              <div class="cnic-photo-box">
+                <label for="cnicBackUpload" class="block text-xs font-semibold text-slate-700">CNIC Back Photo</label>
+                <label for="cnicBackUpload" class="cnic-file-picker"><span>Choose back image</span><input id="cnicBackUpload" type="file" accept="image/*" onchange="handleCnicPhotoUpload(event, 'back')" class="cnic-file-input"></label>
+                <div class="cnic-photo-controls mt-2">
+                  <img id="cnicBackPreview" class="cnic-photo-preview hidden" alt="CNIC back preview">
+                  <span id="cnicBackStatus" class="cnic-photo-status text-xs font-semibold text-amber-700">CNIC Back: Pending</span>
+                  <button id="cnicBackRemove" type="button" onclick="removeCnicPhoto('back')" class="cnic-photo-remove hidden text-xs font-semibold text-rose-700 hover:text-rose-900">Remove</button>
+                </div>
+              </div>
+            </div>
+            <select id="clientType" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="Individual / Salaried">Individual / Salaried</option>
+              <option value="Freelancer / IT Exporter">Freelancer / IT Exporter</option>
+              <option value="Shop / Sole Proprietor">Shop / Sole Proprietor</option>
+              <option value="AOP / Partnership">AOP / Partnership</option>
+              <option value="Private Limited (SECP)">Private Limited (SECP)</option>
+            </select>
+            <textarea id="clientNotes" rows="2" placeholder="Notes (e.g. Tax year, urgency, IRIS status)..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea>
+          </div>
+
+          <div id="adminFeePanel" class="hidden border-t border-slate-100 pt-3 space-y-2.5 bg-slate-50 p-3 rounded-lg border">
+            <div class="space-y-1">
+              <label for="adminApiToken" class="block text-xs font-medium text-slate-600">Consultant API token (if configured)</label>
+              <input id="adminApiToken" type="password" autocomplete="current-password" placeholder="Bearer token" onchange="saveAdminApiToken(this.value)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Consultant Fee Quote (PKR)</h3>
+              <span class="text-[11px] text-emerald-700 font-semibold">Active</span>
+            </div>
+            <div id="feeRows" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200">
+              <label for="advanceAmount" class="text-slate-600 font-medium">Advance Received (PKR):</label>
+              <input id="advanceAmount" type="number" min="0" value="0" oninput="recalcTotals()" class="w-28 px-2 py-1 text-right text-xs font-semibold border border-slate-300 rounded bg-white">
+            </div>
+            <div class="text-xs space-y-1 pt-1">
+              <div class="flex justify-between font-semibold text-slate-800"><span>Total Fee:</span><span id="totalFeeDisplay">PKR 0</span></div>
+              <div class="flex justify-between text-slate-600"><span>Balance Due:</span><span id="balanceDisplay" class="font-bold text-slate-900">PKR 0</span></div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <button onclick="sendWhatsApp()" class="action-btn eca-btn-wa w-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.72 11.06a6.5 6.5 0 10-2.2 2.19l2.3.77a1 1 0 001.28-1.28l-.77-2.3z" /></svg>Send Summary via WhatsApp</button>
+            <button id="saveQuoteBtn" onclick="saveQuoteToTracker()" class="action-btn eca-btn-save w-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Save to Client Tracker</button>
+            <button id="printReceiptBtn" onclick="prepareAndPrint()" class="action-btn eca-btn-gold w-full"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Print / Save PDF Receipt</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="trackerView" class="hidden space-y-6 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-600">Offline data is stored locally in this browser. Take a quick JSON backup regularly.</div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportBackup()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50">Backup JSON</button>
+          <label class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer">Restore JSON<input type="file" accept=".json" onchange="importBackup(event)" class="hidden"></label>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Clients</div><div id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Pending / In Process</div><div id="kpiPending" class="text-2xl font-bold text-amber-700 mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Completed</div><div id="kpiCompleted" class="text-2xl font-bold text-emerald-700 mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Pending Fee Balance</div><div id="kpiBalance" class="text-2xl font-bold text-slate-900 mt-1">PKR 0</div></div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section class="lg:col-span-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3 h-fit">
+          <h2 id="formTitle" class="text-base font-bold text-slate-900">Add Client File</h2>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Client / Business Name *</label><input id="fName" type="text" placeholder="e.g. Tariq Mahmood / Al-Noor Traders" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">CNIC / NTN</label><input id="fCnic" type="text" placeholder="31202-xxxxxxx-x or NTN" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></div>
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Client WhatsApp / Phone</label><input id="fPhone" type="text" placeholder="03xx-xxxxxxx" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></div>
+          </div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Service(s)</label><select id="fService" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"></select></div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Status</label><select id="fStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"><option value="Docs Pending">Docs Pending</option><option value="In Process">In Process</option><option value="Submitted">Submitted</option><option value="Completed">Completed</option></select></div>
+          <div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-medium text-slate-600 mb-1">Total Fee (PKR)</label><input id="fFee" type="number" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></div><div><label class="block text-xs font-medium text-slate-600 mb-1">Paid (PKR)</label><input id="fPaid" type="number" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></div></div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Pending Docs / Follow-Up Note</label><textarea id="fNote" rows="2" placeholder="e.g. Bank statement pending, call tomorrow..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea></div>
+          <div class="flex gap-2 pt-1"><button onclick="saveClient()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-lg transition">Save Client</button><button onclick="clearForm()" class="px-3 py-2.5 text-xs font-semibold border border-slate-300 rounded-lg hover:bg-slate-50">Clear</button></div>
+        </section>
+
+        <section class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <input id="searchBox" type="text" oninput="renderList()" placeholder="Search client name, CNIC/NTN, service, or notes..." class="flex-1 px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg">
+            <select id="filterStatus" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"><option value="All">All Statuses</option><option value="Docs Pending">Docs Pending</option><option value="In Process">In Process</option><option value="Submitted">Submitted</option><option value="Completed">Completed</option></select>
+          </div>
+          <div id="clientsList" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="printSheet" class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+        <div><h2 class="text-lg font-bold text-slate-900">EXPERT CONSULTING AND ACCOUNTS</h2><p class="text-xs text-slate-500">Principal Consultant: <strong class="text-amber-700">Ch Tariq</strong> | Tax Consultant &amp; Corporate Services | WhatsApp: +92 300 5574752</p></div>
+        <div class="text-right text-xs text-slate-600"><div id="printDate"></div><div>Service &amp; Fee Summary</div></div>
+      </div>
+      <div id="printBody" class="text-xs text-slate-800 space-y-3"></div>
+    </section>
+
+    <section id="nonFilerShowcase" class="no-print" aria-labelledby="nonFilerHeading">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-5">
+        <div>
+          <span class="showcase-kicker">Filer Advantage</span>
+          <h2 id="nonFilerHeading" class="showcase-heading text-2xl font-bold mt-1">Why Being a Filer Matters</h2>
+          <p class="showcase-lead text-sm mt-2">Being listed on the Active Taxpayer List can reduce withholding exposure and support smoother financial and business transactions.</p>
+        </div>
+        <button type="button" class="showcase-quick-action" onclick="selectFilerServices()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Select Filer / Return Filing
+        </button>
+      </div>
+
+      <div class="impact-grid">
+        <article class="impact-card">
+          <span class="impact-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M5 10V7l7-4 7 4v3M5 20h14M7 10v7m5-7v7m5-7v7M3 20h18"/></svg></span>
+          <h3>Higher Withholding Tax (WHT)</h3>
+          <p>Non-ATL rates may mean extra deductions on bank profit, dividends, prize bonds, and certain services.</p>
+        </article>
+        <article class="impact-card">
+          <span class="impact-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6M3 20h18"/></svg></span>
+          <h3>Property &amp; Vehicle Costs</h3>
+          <p>Purchases and transfers of plots, homes, and cars can carry higher advance tax and stamp or registration costs.</p>
+        </article>
+        <article class="impact-card">
+          <span class="impact-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+          <h3>Business &amp; Invoices</h3>
+          <p>Higher applicable rates can affect contracts, supplies, and import or export transactions.</p>
+        </article>
+        <article class="impact-card">
+          <span class="impact-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3 3.8 7v5.5c0 4.1 3.5 7.2 8.2 8.5 4.7-1.3 8.2-4.4 8.2-8.5V7L12 3Zm0 5v4m0 4h.01"/></svg></span>
+          <h3>Notices &amp; Compliance Risk</h3>
+          <p>Refunds may be delayed; IRIS follow-up, notices, and checks for financing or tenders can require extra attention.</p>
+        </article>
+      </div>
+
+      <div class="compliance-strip">
+        <p class="compliance-meta">FBR / IRIS &amp; SECP Filing Support <span aria-hidden="true">•</span> Principal Consultant: Ch Tariq <span aria-hidden="true">•</span> Bahawalpur</p>
+        <p class="compliance-disclosure mt-2">This portal is an independent consultancy and client intake suite aligned with Pakistani tax compliance standards. It is not an official government portal and does not issue state certifications. Tax rates and requirements vary by transaction and applicable law; confirm current rules with the relevant authority or a qualified adviser.</p>
+        <a class="compliance-wa mt-4" href="https://wa.me/923005574752?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20check%20my%20ATL%20status." target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.97L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.03c0 5.47-4.45 9.92-9.93 9.92Z"/></svg>
+          Check ATL Status with Ch Tariq
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="eca-footer no-print">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <p>Expert Consulting and Accounts <span aria-hidden="true">•</span> Principal Consultant: Ch Tariq <span aria-hidden="true">•</span> Bahawalpur</p>
+      <p>Independent consultancy and client intake service. Not a government portal.</p>
+    </div>
+  </footer>
+
+  <a id="floatingWhatsAppBtn" class="no-print" href="https://wa.me/923005574752" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.97L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.03c0 5.47-4.45 9.92-9.93 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.81.38-.28.3-1.06 1.03-1.06 2.51s1.08 2.91 1.23 3.11c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const WHATSAPP_NUMBER = "923005574752";
+    const STORAGE_KEY = "eca_unified_clients_v1";
+    const ADMIN_TOKEN_STORAGE_KEY = "eca_admin_token_session";
+    const API_BASE = resolveApiBase();
+    const API_REQUEST_TIMEOUT_MS = 20000;
+
+    function resolveApiBase() {
+      const metaBase = document.querySelector('meta[name="eca-api-base"]')?.content?.trim() || "";
+      const globalBase = typeof window.ECA_API_BASE === "string" ? window.ECA_API_BASE.trim() : "";
+      const configuredBase = globalBase || metaBase;
+      if (!configuredBase) return window.location.origin;
+      try {
+        const parsed = new URL(configuredBase, window.location.origin);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return window.location.origin;
+        return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
+      } catch (error) {
+        return window.location.origin;
+      }
+    }
+
+    function apiUrl(path) { return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`; }
+
+    async function apiFetch(path, options = {}, timeoutMs = API_REQUEST_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(apiUrl(path), { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function apiRequestHeaders(includeJson = false) {
+      const headers = includeJson ? { "Content-Type": "application/json" } : {};
+      if (mode === "admin") {
+        const tokenInput = document.getElementById("adminApiToken");
+        const token = tokenInput?.value.trim() || sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) || "";
+        if (token) headers.Authorization = `Bearer ${token}`;
+      }
+      return headers;
+    }
+
+    function saveAdminApiToken(value) {
+      const token = value.trim();
+      if (token) sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
+      else sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+      if (mode === "admin") syncDatabase();
+    }
+
+    const SERVICES = [
+      { id: 1, name: "Filer", category: "FBR & Tax", fee: 2500, desc: "Active Taxpayer List (ATL) inclusion to reduce withholding taxes.", docs: ["CNIC Front & Back", "Active Mobile Number (Own Name)", "Email Address"] },
+      { id: 2, name: "Income Tax Return Filing", category: "FBR & Tax", fee: 4000, desc: "Annual FBR IRIS income tax return and wealth statement reconciliation.", docs: ["IRIS Login / CNIC", "Bank Statement (Jul-Jun)", "Income & Tax Deduction Slips"] },
+      { id: 3, name: "NTN Registration", category: "FBR & Tax", fee: 2000, desc: "National Tax Number registration for individuals and businesses.", docs: ["CNIC Copy", "Active Mobile SIM & Email", "Address / Utility Proof"] },
+      { id: 4, name: "Sales Tax / GST Registration & Returns", category: "FBR & Tax", fee: 8000, desc: "FBR Sales Tax registration, biometric verification guidance & monthly returns.", docs: ["NTN & IRIS Credentials", "Bank Maintenance Certificate", "Commercial Meter Bill + GPS Photo"] },
+      { id: 5, name: "PRA, SRB, KPRA & BRA Registration", category: "FBR & Tax", fee: 7000, desc: "Provincial Revenue Authority registrations across Punjab, Sindh, KP & Balochistan.", docs: ["NTN Certificate", "CNIC of Proprietor/Directors", "Bank Certificate & Premises Proof"] },
+      { id: 6, name: "FBR Notices & Tax Appeals", category: "FBR & Tax", fee: 10000, desc: "Drafting and representation for FBR notices and appeals.", docs: ["Notice / Order Copy", "Filed Return & Wealth Statement", "Supporting Records"] },
+      { id: 7, name: "Tax Planning & Consultancy", category: "FBR & Tax", fee: 5000, desc: "Legal tax optimization, wealth structuring & compliance advisory.", docs: ["Previous Tax Returns", "Income & Asset Overview"] },
+      { id: 8, name: "Withholding Tax Compliance", category: "FBR & Tax", fee: 6000, desc: "Withholding tax calculation, statements & challan reconciliation.", docs: ["Payment Ledger", "ATL Status Data", "Paid Challans"] },
+      { id: 9, name: "Company Registration (SECP) PVT LTD", category: "Business & SECP", fee: 25000, desc: "Private Limited Company incorporation with SECP.", docs: ["3 Proposed Names", "Directors CNICs", "Registered Office Address"] },
+      { id: 10, name: "Sole Proprietorship & Partnership Registration", category: "Business & SECP", fee: 5000, desc: "Sole proprietorship setup and partnership firm registration.", docs: ["CNICs of Owner / Partners", "Partnership Deed (if Firm)", "Business Address Proof"] },
+      { id: 11, name: "AOP Registration", category: "Business & SECP", fee: 8000, desc: "Association of Persons (AOP) firm registration and NTN linkage.", docs: ["Partnership Deed", "Form-C Certificate", "Partners CNICs"] },
+      { id: 12, name: "NGO Registration", category: "Business & SECP", fee: 20000, desc: "Non-profit / welfare organization registration and compliance.", docs: ["Executive Members CNICs", "Constitution / Charter", "Office Address Proof"] },
+      { id: 13, name: "Business Registration & Consultancy", category: "Business & SECP", fee: 5000, desc: "Business structure advisory and initial registration setup.", docs: ["Owner CNIC", "Business Nature & Scope"] },
+      { id: 14, name: "Import & Export Registration", category: "Trade & IP", fee: 10000, desc: "Trade licensing setup for importers and exporters.", docs: ["Active NTN & Sales Tax", "Bank Account Certificate", "Premises Proof"] },
+      { id: 15, name: "PSW & WeBOC Registration", category: "Trade & IP", fee: 12000, desc: "Pakistan Single Window (PSW) & WeBOC customs registration.", docs: ["Active NTN & STRN", "CNIC & Biometric", "Linked Bank IBAN"] },
+      { id: 16, name: "Chamber of Commerce Membership", category: "Trade & IP", fee: 15000, desc: "Chamber membership processing and trade documentation.", docs: ["NTN Certificate", "CNIC & Photos", "Bank Certificate"] },
+      { id: 17, name: "Trademark & Logo Registration", category: "Trade & IP", fee: 12000, desc: "IPO Pakistan trademark search, filing & brand protection.", docs: ["Brand Logo / Name", "CNIC / Registration Copy", "Goods/Services Class"] },
+      { id: 18, name: "Bookkeeping & Accounts Management", category: "Accounts & Audit", fee: 10000, desc: "Monthly ledger maintenance, financial statements & record tracking.", docs: ["Bank Statements", "Sales & Purchase Bills", "Expense Vouchers"] },
+      { id: 19, name: "Tax Audit & Compliance", category: "Accounts & Audit", fee: 12000, desc: "Internal tax review and audit documentation preparation.", docs: ["Accounts & Ledgers", "Bank Statements", "Tax Filings"] },
+      { id: 20, name: "Tax Refund Applications", category: "FBR & Tax", fee: 7500, desc: "Income tax and sales tax refund application and follow-up.", docs: ["Tax Deduction CPRs", "Filed Return", "Bank IBAN Details"] }
+    ];
+
+    const categories = ["All", "FBR & Tax", "Business & SECP", "Trade & IP", "Accounts & Audit"];
+    let activeTab = "intake", mode = "client", activeCategory = "All";
+    let selectedIds = new Set([1]);
+    let customFees = Object.fromEntries(SERVICES.map(s => [s.id, s.fee]));
+    let receivedDocs = new Set();
+    let activeService = SERVICES[0];
+    let clients = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let editingId = null;
+    let cnicFrontImage = "";
+    let cnicBackImage = "";
+
+    function escapeHtml(value) { return String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
+
+    function updateFloatingWhatsAppLink() {
+      const selectedServices = SERVICES.filter(service => selectedIds.has(service.id));
+      const serviceLines = selectedServices.length ? selectedServices.map(service => `- ${service.name}`) : [`- ${activeService.name}`];
+      const message = [`Assalam-o-Alaikum, I would like to inquire about your services.`, `Selected services:`, ...serviceLines].join("\n");
+      document.getElementById("floatingWhatsAppBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function updateFloatingWhatsAppClearance() {
+      const floating = document.getElementById("floatingWhatsAppBtn");
+      const actionButtons = [document.getElementById("saveQuoteBtn"), document.getElementById("printReceiptBtn")];
+      if (!floating) return;
+      floating.style.removeProperty("top");
+      floating.style.bottom = "1.25rem";
+      const floatingRect = floating.getBoundingClientRect();
+      const actionRects = actionButtons.map(button => button.getBoundingClientRect()).filter(rect => rect.width && rect.height);
+      const overlapsAction = actionRects.some(rect => floatingRect.left < rect.right && floatingRect.right > rect.left && floatingRect.top < rect.bottom && floatingRect.bottom > rect.top);
+      if (!overlapsAction) return;
+      const header = document.querySelector(".eca-header");
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      const actionsTop = Math.min(...actionRects.map(rect => rect.top));
+      const actionsBottom = Math.max(...actionRects.map(rect => rect.bottom));
+      const clearance = 12;
+      const safeTop = Math.max(clearance, headerBottom + clearance);
+      const aboveActions = actionsTop - floatingRect.height - clearance;
+      const belowActions = actionsBottom + clearance;
+      const top = aboveActions >= safeTop ? aboveActions : (belowActions + floatingRect.height <= window.innerHeight - clearance ? belowActions : safeTop);
+      floating.style.top = `${top}px`;
+      floating.style.bottom = "auto";
+    }
+
+    let floatingClearanceFrame = 0;
+    function scheduleFloatingWhatsAppClearance() {
+      if (floatingClearanceFrame) return;
+      floatingClearanceFrame = requestAnimationFrame(() => {
+        floatingClearanceFrame = 0;
+        updateFloatingWhatsAppClearance();
+      });
+    }
+
+    function compressCnicPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) { reject(new Error("Choose an image file.")); return; }
+        const image = new Image();
+        const objectUrl = URL.createObjectURL(file);
+        image.onload = () => {
+          const scale = Math.min(1, 900 / image.width, 900 / image.height);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext("2d");
+          if (!context) { URL.revokeObjectURL(objectUrl); reject(new Error("Image compression is unavailable.")); return; }
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(objectUrl);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("This image could not be opened.")); };
+        image.src = objectUrl;
+      });
+    }
+
+    async function handleCnicPhotoUpload(event, side) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const label = side === "front" ? "Front" : "Back";
+      document.getElementById(`cnic${label}Status`).textContent = `CNIC ${label}: Compressing...`;
+      try {
+        const imageData = await compressCnicPhoto(file);
+        setCnicPhoto(side, imageData);
+      } catch (error) {
+        setCnicPhoto(side, "");
+        alert(error.message || "Unable to process this image.");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function setCnicPhoto(side, imageData) {
+      const label = side === "front" ? "Front" : "Back";
+      if (side === "front") cnicFrontImage = imageData;
+      else cnicBackImage = imageData;
+      const preview = document.getElementById(`cnic${label}Preview`);
+      preview.src = imageData || "";
+      preview.classList.toggle("hidden", !imageData);
+      document.getElementById(`cnic${label}Status`).textContent = `CNIC ${label}: ${imageData ? "Attached" : "Pending"}`;
+      document.getElementById(`cnic${label}Status`).className = `text-xs font-semibold ${imageData ? "text-emerald-700" : "text-amber-700"}`;
+      document.getElementById(`cnic${label}Remove`).classList.toggle("hidden", !imageData);
+    }
+
+    function removeCnicPhoto(side) { setCnicPhoto(side, ""); }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const isIntake = tab === "intake";
+      document.getElementById("intakeView").classList.toggle("hidden", !isIntake);
+      document.getElementById("trackerView").classList.toggle("hidden", isIntake);
+      document.getElementById("modeSwitchWrap").classList.toggle("hidden", !isIntake);
+      document.getElementById("tabIntakeBtn").classList.toggle("active", isIntake);
+      document.getElementById("tabTrackerBtn").classList.toggle("active", !isIntake);
+      scheduleFloatingWhatsAppClearance();
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      const isAdmin = mode === "admin";
+      const tokenInput = document.getElementById("adminApiToken");
+      if (tokenInput) tokenInput.value = sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) || "";
+      document.getElementById("btnClientMode").classList.toggle("active", !isAdmin);
+      document.getElementById("btnAdminMode").classList.toggle("active", isAdmin);
+      document.getElementById("adminFeePanel").classList.toggle("hidden", !isAdmin);
+      renderFeeRows(); recalcTotals();
+      scheduleFloatingWhatsAppClearance();
+      if (isAdmin) syncDatabase();
+    }
+
+    function populateServiceDropdown() { document.getElementById("fService").innerHTML = SERVICES.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join(""); }
+
+    function renderTabs() { document.getElementById("categoryTabs").innerHTML = categories.map(cat => `<button onclick="setCategory('${cat}')" class="pill-btn${activeCategory === cat ? ' active eca-pill-active' : ''}">${cat}</button>`).join(""); }
+
+    function setCategory(cat) { activeCategory = cat; renderTabs(); renderServices(); }
+
+    function selectFilerServices() {
+      selectedIds.add(1);
+      selectedIds.add(2);
+      activeCategory = "FBR & Tax";
+      document.getElementById("searchInput").value = "";
+      inspectService(1);
+      renderTabs();
+      syncIntake();
+      switchTab("intake");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSelect(id, event) { event.stopPropagation(); selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); syncIntake(); }
+
+    function inspectService(id) { activeService = SERVICES.find(s => s.id === id) || SERVICES[0]; document.getElementById("detailTitle").textContent = activeService.name; document.getElementById("detailDesc").textContent = activeService.desc; renderServices(); }
+
+    function toggleDocReceived(key) { receivedDocs.has(key) ? receivedDocs.delete(key) : receivedDocs.add(key); renderDocsChecklist(); }
+
+    function renderDocsChecklist() {
+      const chosen = SERVICES.filter(s => selectedIds.has(s.id));
+      const container = document.getElementById("selectedDocsChecklist");
+      if (!chosen.length) { container.innerHTML = `<p class="text-slate-500 col-span-2">Select at least one service above to view its document checklist.</p>`; document.getElementById("missingCountBadge").textContent = "0 Missing"; return; }
+      let missingCount = 0; const itemsHtml = [];
+      chosen.forEach(s => s.docs.forEach(doc => { const key = `${s.id}::${doc}`; const isReceived = receivedDocs.has(key); if (!isReceived) missingCount++; itemsHtml.push(`<label class="flex items-center justify-between gap-2 p-2 rounded-lg border cursor-pointer ${isReceived ? "bg-emerald-50/60 border-emerald-200 text-slate-700" : "bg-amber-50/60 border-amber-200 text-slate-900"}"><span class="flex items-center gap-2"><input type="checkbox" ${isReceived ? "checked" : ""} onchange="toggleDocReceived(this.dataset.key)" data-key="${escapeHtml(key)}" class="rounded text-emerald-600"><span><strong>${escapeHtml(s.name)}:</strong> ${escapeHtml(doc)}</span></span><span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${isReceived ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${isReceived ? "Received" : "Pending"}</span></label>`); }));
+      container.innerHTML = itemsHtml.join(""); document.getElementById("missingCountBadge").textContent = `${missingCount} Missing`;
+    }
+
+    function renderFeeRows() {
+      const chosen = SERVICES.filter(s => selectedIds.has(s.id));
+      document.getElementById("feeRows").innerHTML = chosen.length ? chosen.map(s => `<div class="flex items-center justify-between gap-2 text-xs"><span class="truncate text-slate-700">${escapeHtml(s.name)}</span><input type="number" min="0" step="500" value="${customFees[s.id] ?? s.fee}" onchange="updateFee(${s.id}, this.value)" class="w-24 px-2 py-1 text-right font-semibold border border-slate-300 rounded bg-white"></div>`).join("") : `<p class="text-xs text-slate-500">No services selected.</p>`;
+    }
+
+    function updateFee(id, val) { customFees[id] = Math.max(0, Number(val) || 0); recalcTotals(); }
+
+    function recalcTotals() {
+      const total = SERVICES.filter(s => selectedIds.has(s.id)).reduce((sum, s) => sum + (customFees[s.id] ?? s.fee), 0);
+      const advance = Math.max(0, Number(document.getElementById("advanceAmount").value) || 0);
+      const balance = Math.max(0, total - advance);
+      document.getElementById("totalFeeDisplay").textContent = `PKR ${total.toLocaleString()}`;
+      document.getElementById("balanceDisplay").textContent = `PKR ${balance.toLocaleString()}`;
+      return { total, advance, balance };
+    }
+
+    function renderServices() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = SERVICES.filter(s => (activeCategory === "All" || s.category === activeCategory) && (s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query)));
+      document.getElementById("selectedBadge").textContent = `${selectedIds.size} Selected`;
+      document.getElementById("servicesGrid").innerHTML = filtered.map(s => {
+        const isSelected = selectedIds.has(s.id);
+        const isFocused = activeService && activeService.id === s.id;
+        return `<div onclick="inspectService(${s.id})" class="service-card${isFocused ? ' selected' : ''}"><div><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(s.category)}</span><button onclick="toggleSelect(${s.id}, event)" class="select-pill${isSelected ? ' selected' : ''}">${isSelected ? "Selected ✓" : "+ Select"}</button></div><h3 class="font-bold text-slate-900 text-sm mt-2">${escapeHtml(s.name)}</h3><p class="text-xs text-slate-600 mt-1">${escapeHtml(s.desc)}</p></div><div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]"><span class="text-emerald-700 font-medium">${s.docs.length} Docs</span><span class="text-slate-500 font-medium">Est. PKR ${(customFees[s.id] ?? s.fee).toLocaleString()}</span></div></div>`;
+      }).join("");
+    }
+
+    function getMissingDocsList() { const missing = []; SERVICES.filter(s => selectedIds.has(s.id)).forEach(s => s.docs.forEach(doc => { if (!receivedDocs.has(`${s.id}::${doc}`)) missing.push(`${s.name} — ${doc}`); })); return missing; }
+
+    function sendWhatsApp() {
+      const name = document.getElementById("clientName").value.trim() || "Client", phone = document.getElementById("clientPhone").value.trim(), cnic = document.getElementById("clientCnic").value.trim(), type = document.getElementById("clientType").value, notes = document.getElementById("clientNotes").value.trim(), chosen = SERVICES.filter(s => selectedIds.has(s.id)), missingDocs = getMissingDocsList();
+      const lines = [`Assalam-o-Alaikum *Expert Consulting and Accounts*,`, ``, `*Client:* ${name}`, ...(phone ? [`*Phone:* ${phone}`] : []), ...(cnic ? [`*CNIC/NTN:* ${cnic}`] : []), `*CNIC Front:* ${cnicFrontImage ? "Attached" : "Pending"}`, `*CNIC Back:* ${cnicBackImage ? "Attached" : "Pending"}`, `*Profile:* ${type}`, ``, `*Services:*`, ...(chosen.length ? chosen.map(s => mode === "admin" ? `• ${s.name} (PKR ${(customFees[s.id] ?? s.fee).toLocaleString()})` : `• ${s.name}`) : [`• ${activeService.name}`])];
+      if (mode === "admin" && chosen.length) { const { total, advance, balance } = recalcTotals(); lines.push(``, `*Total Fee:* PKR ${total.toLocaleString()}`, `*Advance:* PKR ${advance.toLocaleString()}`, `*Balance:* PKR ${balance.toLocaleString()}`); }
+      if (missingDocs.length) lines.push(``, `*Pending / Required Documents:*`, ...missingDocs.map(d => `- ${d}`));
+      if (notes) lines.push(``, `*Notes:* ${notes}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function saveQuoteToTracker() {
+      const name = document.getElementById("clientName").value.trim();
+      if (!name) { alert("Please enter Client / Business Name before saving to Client Tracker."); document.getElementById("clientName").focus(); return; }
+      const chosen = SERVICES.filter(s => selectedIds.has(s.id)), { total, advance } = recalcTotals(), missing = getMissingDocsList(), notes = document.getElementById("clientNotes").value.trim();
+      const combinedNote = [notes, missing.length ? `Pending Docs: ${missing.slice(0, 4).join(", ")}${missing.length > 4 ? ` (+${missing.length - 4} more)` : ""}` : ""].filter(Boolean).join(" | ");
+      clients.unshift({ id: Date.now(), name, cnic: document.getElementById("clientCnic").value.trim(), cnic_front: cnicFrontImage, cnic_back: cnicBackImage, phone: document.getElementById("clientPhone").value.trim(), service: chosen.length ? chosen.map(s => s.name).join(", ") : activeService.name, status: missing.length ? "Docs Pending" : "In Process", fee: total, paid: advance, note: combinedNote, updatedAt: new Date().toLocaleDateString("en-PK", { dateStyle: "medium" }) });
+      persist(); switchTab("tracker");
+    }
+
+    function prepareAndPrint() {
+      const name = document.getElementById("clientName").value.trim() || "Client", phone = document.getElementById("clientPhone").value.trim() || "N/A", cnic = document.getElementById("clientCnic").value.trim() || "N/A", type = document.getElementById("clientType").value, notes = document.getElementById("clientNotes").value.trim() || "None", chosen = SERVICES.filter(s => selectedIds.has(s.id)), missingDocs = getMissingDocsList(), { total, advance, balance } = recalcTotals();
+      document.getElementById("printDate").textContent = new Date().toLocaleDateString("en-PK", { dateStyle: "medium" });
+      document.getElementById("printBody").innerHTML = `<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded border border-slate-200"><div><strong>Client:</strong> ${escapeHtml(name)}</div><div><strong>Profile:</strong> ${escapeHtml(type)}</div><div><strong>Phone:</strong> ${escapeHtml(phone)}</div><div><strong>CNIC / NTN:</strong> ${escapeHtml(cnic)}</div><div><strong>CNIC Front:</strong> ${cnicFrontImage ? "Attached" : "Pending"}</div><div><strong>CNIC Back:</strong> ${cnicBackImage ? "Attached" : "Pending"}</div><div class="col-span-2"><strong>Notes:</strong> ${escapeHtml(notes)}</div></div><div><h3 class="font-bold mb-1.5">Selected Services</h3><table class="w-full border-collapse border border-slate-200"><thead><tr class="bg-slate-100 text-left"><th class="border border-slate-200 p-2">Service</th><th class="border border-slate-200 p-2">Category</th><th class="border border-slate-200 p-2 text-right">Fee (PKR)</th></tr></thead><tbody>${chosen.map(s => `<tr><td class="border border-slate-200 p-2">${escapeHtml(s.name)}</td><td class="border border-slate-200 p-2">${escapeHtml(s.category)}</td><td class="border border-slate-200 p-2 text-right">${(customFees[s.id] ?? s.fee).toLocaleString()}</td></tr>`).join("")}</tbody></table><div class="mt-2 text-right space-y-0.5"><div><strong>Total Fee:</strong> PKR ${total.toLocaleString()}</div><div><strong>Advance Received:</strong> PKR ${advance.toLocaleString()}</div><div><strong>Balance Due:</strong> PKR ${balance.toLocaleString()}</div></div></div><div><h3 class="font-bold mb-1">Pending / Required Documents (${missingDocs.length})</h3>${missingDocs.length ? `<ul class="list-disc pl-5 space-y-0.5">${missingDocs.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>` : `<p class="text-emerald-700">All listed documents marked as received.</p>`}</div>`;
+      const sheet = document.getElementById("printSheet"); sheet.classList.remove("hidden"); window.print(); sheet.classList.add("hidden");
+    }
+
+    function setDatabaseStatus(state) {
+      const badge = document.getElementById("dbStatusBadge");
+      if (!badge) return;
+      badge.classList.remove("connected", "offline", "auth-required");
+      if (state === "connected") {
+        badge.classList.add("connected");
+        badge.textContent = "SQLite Connected";
+      } else if (state === "auth-required") {
+        badge.classList.add("auth-required");
+        badge.textContent = "Consultant API Token Required";
+      } else {
+        badge.classList.add("offline");
+        badge.textContent = "Offline Local Mode";
+      }
+    }
+
+    async function syncDatabase() {
+      if (!navigator.onLine) { setDatabaseStatus("offline"); return false; }
+      try {
+        const healthResponse = await apiFetch("/api/health", { headers: { Accept: "application/json" } }, 5000);
+        if (!healthResponse.ok) throw new Error("API health check failed");
+        const response = await apiFetch("/api/clients/sync", {
+          method: "POST",
+          headers: apiRequestHeaders(true),
+          body: JSON.stringify(clients)
+        });
+        if (response.status === 401) {
+          setDatabaseStatus(mode === "admin" ? "auth-required" : "offline");
+          return false;
+        }
+        if (!response.ok) throw new Error("Sync failed");
+        const remoteClients = await response.json();
+        clients = remoteClients;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+        renderKpis(); renderList();
+        document.getElementById("trackerCountBadge").textContent = clients.length;
+        setDatabaseStatus("connected");
+        return true;
+      } catch (error) {
+        setDatabaseStatus("offline");
+        return false;
+      }
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+      renderKpis(); renderList();
+      document.getElementById("trackerCountBadge").textContent = clients.length;
+      syncDatabase();
+    }
+
+    function saveClient() {
+      const name = document.getElementById("fName").value.trim(); if (!name) { alert("Please enter client or business name."); return; }
+      const fee = Math.max(0, Number(document.getElementById("fFee").value) || 0), paid = Math.max(0, Number(document.getElementById("fPaid").value) || 0);
+      const existing = clients.find(client => client.id === editingId);
+      const record = { id: editingId || Date.now(), name, cnic: document.getElementById("fCnic").value.trim(), cnic_front: existing?.cnic_front || "", cnic_back: existing?.cnic_back || "", phone: document.getElementById("fPhone").value.trim(), service: document.getElementById("fService").value, status: document.getElementById("fStatus").value, fee, paid, note: document.getElementById("fNote").value.trim(), updatedAt: new Date().toLocaleDateString("en-PK", { dateStyle: "medium" }) };
+      editingId ? clients = clients.map(c => c.id === editingId ? record : c) : clients.unshift(record); persist(); clearForm();
+    }
+
+    function editClient(id) { const c = clients.find(item => item.id === id); if (!c) return; editingId = c.id; document.getElementById("formTitle").textContent = "Update Client File"; document.getElementById("fName").value = c.name; document.getElementById("fCnic").value = c.cnic || ""; document.getElementById("fPhone").value = c.phone || ""; const sel = document.getElementById("fService"); if ([...sel.options].some(o => o.value === c.service)) sel.value = c.service; document.getElementById("fStatus").value = c.status; document.getElementById("fFee").value = c.fee || 0; document.getElementById("fPaid").value = c.paid || 0; document.getElementById("fNote").value = c.note || ""; }
+
+    function deleteClient(id) {
+      if (!confirm("Delete this client file?")) return;
+      clients = clients.filter(c => c.id !== id);
+      if (editingId === id) clearForm();
+      persist();
+      if (navigator.onLine) {
+        apiFetch(`/api/clients/${id}`, { method: "DELETE", headers: apiRequestHeaders() }).catch(() => setDatabaseStatus("offline"));
+      }
+    }
+
+    function clearForm() { editingId = null; document.getElementById("formTitle").textContent = "Add Client File"; ["fName","fCnic","fPhone","fNote"].forEach(id => document.getElementById(id).value = ""); document.getElementById("fService").selectedIndex = 0; document.getElementById("fStatus").selectedIndex = 0; document.getElementById("fFee").value = 0; document.getElementById("fPaid").value = 0; }
+
+    function remindClient(id) { const c = clients.find(item => item.id === id); if (!c) return; const balance = Math.max(0, (c.fee || 0) - (c.paid || 0)), cleanPhone = (c.phone || "").replace(/[^0-9]/g, ""), targetPhone = cleanPhone.startsWith("03") ? "92" + cleanPhone.slice(1) : (cleanPhone || WHATSAPP_NUMBER); const text = [`Assalam-o-Alaikum *${c.name}*,`,`Update from *Expert Consulting and Accounts*:`,`• *Service:* ${c.service}`,`• *Current Status:* ${c.status}`,...(balance > 0 ? [`• *Pending Fee Balance:* PKR ${balance.toLocaleString()}`] : []),...(c.note ? [`• *Action / Pending Item:* ${c.note}`] : []),`Kindly share the pending details when convenient.`].join("\n"); window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`, "_blank"); }
+
+    function renderKpis() { const total = clients.length, pending = clients.filter(c => c.status === "Docs Pending" || c.status === "In Process").length, completed = clients.filter(c => c.status === "Completed").length, balance = clients.reduce((sum,c) => sum + Math.max(0,(c.fee || 0)-(c.paid || 0)),0); document.getElementById("kpiTotal").textContent = total; document.getElementById("kpiPending").textContent = pending; document.getElementById("kpiCompleted").textContent = completed; document.getElementById("kpiBalance").textContent = `PKR ${balance.toLocaleString()}`; }
+
+    function badgeClass(status) { if (status === "Completed") return "bg-emerald-100 text-emerald-800"; if (status === "Submitted") return "bg-blue-100 text-blue-800"; if (status === "In Process") return "bg-amber-100 text-amber-800"; return "bg-rose-100 text-rose-800"; }
+
+    function renderList() {
+      const q = document.getElementById("searchBox").value.toLowerCase().trim();
+      const status = document.getElementById("filterStatus").value;
+      const list = clients.filter(client => {
+        const matchesStatus = status === "All" || client.status === status;
+        const matchesQuery = !q || [client.name, client.cnic, client.service, client.note].some(value => (value || "").toLowerCase().includes(q));
+        return matchesStatus && matchesQuery;
+      });
+      const container = document.getElementById("clientsList");
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 border border-dashed border-slate-200 rounded-xl">No client files found. Add a client here or click "Save to Client Tracker" from the Services tab.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(client => {
+        const balance = Math.max(0, (client.fee || 0) - (client.paid || 0));
+        const frontPhoto = typeof client.cnic_front === "string" && client.cnic_front.startsWith("data:image/") ? `<img src="${escapeHtml(client.cnic_front)}" alt="CNIC front" class="cnic-tracker-thumb">` : "";
+        const backPhoto = typeof client.cnic_back === "string" && client.cnic_back.startsWith("data:image/") ? `<img src="${escapeHtml(client.cnic_back)}" alt="CNIC back" class="cnic-tracker-thumb">` : "";
+        const photos = frontPhoto || backPhoto ? `<div class="flex flex-wrap gap-2"><div>${frontPhoto}${frontPhoto ? `<p class="mt-1 text-[10px] text-slate-500">CNIC Front</p>` : ""}</div><div>${backPhoto}${backPhoto ? `<p class="mt-1 text-[10px] text-slate-500">CNIC Back</p>` : ""}</div></div>` : "";
+        return `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-bold text-slate-900 text-sm">${escapeHtml(client.name)}</h3><p class="text-xs text-slate-600">${escapeHtml(client.service)}${client.cnic ? ` • ${escapeHtml(client.cnic)}` : ""}${client.phone ? ` • ${escapeHtml(client.phone)}` : ""}</p></div><span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeClass(client.status)}">${escapeHtml(client.status)}</span></div>${photos}${client.note ? `<p class="text-xs text-slate-700 bg-white p-2 rounded border border-slate-200"><strong>Note:</strong> ${escapeHtml(client.note)}</p>` : ""}<div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs"><div class="text-slate-700">Fee: <strong>PKR ${(client.fee || 0).toLocaleString()}</strong> | Paid: <strong>PKR ${(client.paid || 0).toLocaleString()}</strong> | Due: <strong class="${balance > 0 ? "text-rose-700" : "text-emerald-700"}">PKR ${balance.toLocaleString()}</strong></div><div class="flex items-center gap-1.5"><button onclick="remindClient(${Number(client.id)})" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">WhatsApp</button><button onclick="editClient(${Number(client.id)})" class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold">Edit</button><button onclick="deleteClient(${Number(client.id)})" class="px-2.5 py-1 rounded-md bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold">Delete</button></div></div></div>`;
+      }).join("");
+    }
+
+    function exportBackup() { const blob = new Blob([JSON.stringify(clients,null,2)],{type:"application/json"}), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href=url; a.download=`expert-consulting-clients-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); }
+
+    function importBackup(event) { const file=event.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(Array.isArray(parsed)){clients=parsed;persist();alert("Backup restored successfully.");}else alert("Invalid backup format.");}catch{alert("Invalid JSON backup file.");}}; reader.readAsText(file); event.target.value=""; }
+
+    function syncIntake() { renderServices(); renderDocsChecklist(); renderFeeRows(); recalcTotals(); updateFloatingWhatsAppLink(); scheduleFloatingWhatsAppClearance(); }
+
+    document.getElementById("searchInput").addEventListener("input", renderServices);
+    window.addEventListener("scroll", scheduleFloatingWhatsAppClearance, { passive: true });
+    window.addEventListener("resize", scheduleFloatingWhatsAppClearance);
+    window.addEventListener("online", syncDatabase);
+    window.addEventListener("offline", () => setDatabaseStatus("offline"));
+    populateServiceDropdown(); renderTabs(); inspectService(1); syncIntake(); persist();
+    syncDatabase();
+  </script>
+</body>
+</html>
