@@ -6,3 +6,9 @@ __pycache__/
 database.db
 backups/
 .env
+.venv/
+__pycache__/
+*.pyc
+database.db
+backups/
+.env
